@@ -1,0 +1,6 @@
+@Tema_HostAddress = http://localhost:5062
+
+GET {{Tema_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
