@@ -18,9 +18,6 @@ namespace Tema.Controllers
             _logger = logger;
         }
 
-        /// <summary>
-        /// Obtine toate ghiseele
-        /// </summary>
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Ghiseu>>> GetAll()
         {
@@ -36,9 +33,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Obtine doar ghiseele active
-        /// </summary>
         [HttpGet("active")]
         public async Task<ActionResult<IEnumerable<Ghiseu>>> GetActive()
         {
@@ -54,9 +48,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Obtine un ghiseu dupa ID
-        /// </summary>
         [HttpGet("{id}")]
         public async Task<ActionResult<Ghiseu>> GetById(int id)
         {
@@ -76,9 +67,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Adauga un ghiseu nou
-        /// </summary>
         [HttpPost]
         public async Task<ActionResult<Ghiseu>> Add([FromBody] CreateGhiseuRequest request)
         {
@@ -94,9 +82,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Editeaza un ghiseu existent
-        /// </summary>
         [HttpPut("{id}")]
         public async Task<ActionResult> Edit(int id, [FromBody] UpdateGhiseuRequest request)
         {
@@ -120,9 +105,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Marcheaza un ghiseu ca activ
-        /// </summary>
         [HttpPatch("{id}/activate")]
         public async Task<ActionResult> MarkAsActive(int id)
         {
@@ -142,9 +124,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Marcheaza un ghiseu ca inactiv
-        /// </summary>
         [HttpPatch("{id}/deactivate")]
         public async Task<ActionResult> MarkAsInactive(int id)
         {
@@ -164,9 +143,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Sterge un ghiseu
-        /// </summary>
         [HttpDelete("{id}")]
         public async Task<ActionResult> Delete(int id)
         {

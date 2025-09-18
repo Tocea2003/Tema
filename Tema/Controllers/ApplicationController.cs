@@ -18,9 +18,6 @@ namespace Tema.Controllers
             _logger = logger;
         }
 
-        /// <summary>
-        /// Endpoint pentru startul aplicatiei - selectarea tipului de persoana
-        /// </summary>
         [HttpGet("start")]
         public ActionResult<StartResponse> Start()
         {
@@ -36,9 +33,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Obtine lista ghiseelor active pentru alegere
-        /// </summary>
         [HttpGet("ghisee/{tipPersoana}")]
         public async Task<ActionResult<GhiseeResponse>> GetGhisee(TipPersoanaEnum tipPersoana)
         {
@@ -54,9 +48,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Elibereaza un bon pentru ghiseul selectat
-        /// </summary>
         [HttpPost("eliberare-bon")]
         public async Task<ActionResult<BonResponse>> ElibereazaBon([FromBody] ElibereazaBonRequest request)
         {
@@ -80,9 +71,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Finalizeaza procesul si imprima chitanta
-        /// </summary>
         [HttpPost("finalize/{bonId}")]
         public async Task<ActionResult<FinalizeResponse>> Finalize(int bonId)
         {

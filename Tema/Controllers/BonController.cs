@@ -18,9 +18,6 @@ namespace Tema.Controllers
             _logger = logger;
         }
 
-        /// <summary>
-        /// Obtine toate bonurile
-        /// </summary>
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Bon>>> GetAll()
         {
@@ -36,9 +33,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Obtine un bon dupa ID
-        /// </summary>
         [HttpGet("{id}")]
         public async Task<ActionResult<Bon>> GetById(int id)
         {
@@ -58,9 +52,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Obtine bonurile pentru un ghiseu specific
-        /// </summary>
         [HttpGet("ghiseu/{ghiseuId}")]
         public async Task<ActionResult<IEnumerable<Bon>>> GetByGhiseu(int ghiseuId)
         {
@@ -76,9 +67,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Adauga un bon nou (elibereaza un bon de ordine)
-        /// </summary>
         [HttpPost]
         public async Task<ActionResult<BonResponse>> Add([FromBody] CreateBonRequest request)
         {
@@ -102,9 +90,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Marcheaza un bon ca fiind in progres
-        /// </summary>
         [HttpPatch("{id}/in-progress")]
         public async Task<ActionResult> MarkAsInProgress(int id)
         {
@@ -124,9 +109,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Marcheaza un bon ca preluat
-        /// </summary>
         [HttpPatch("{id}/received")]
         public async Task<ActionResult> MarkAsReceived(int id)
         {
@@ -146,9 +128,6 @@ namespace Tema.Controllers
             }
         }
 
-        /// <summary>
-        /// Inchide un bon (marcheaza ca finalizat)
-        /// </summary>
         [HttpPatch("{id}/close")]
         public async Task<ActionResult<CloseResponse>> MarkAsClosed(int id)
         {
